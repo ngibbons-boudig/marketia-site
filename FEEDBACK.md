@@ -1,5 +1,38 @@
 # Tia’s feedback
 
+## Round 3 (WhatsApp, 21 Nov 2026 · “New images” Drive folder)
+
+From her message and 18 screenshots (the first seven were round‑2 screenshots sent again; all of those were already done).
+
+**Site‑wide**
+- ✅ Mobile menu is now full‑screen: brown background, the five page names centred in cream serif (her mockup). The enquire button is left out of the menu as in the mockup; the header turns brown with the cream wordmark while it’s open.
+- ✅ “Work with me” / “enquire” → contact page no longer stops at the top then jumps: the page lands on the form at once and only glides if fonts/images shift it.
+- ✅ The “sound” label fits inside its circle on every reel, and the reels no longer have the default figure margins squeezing them.
+- ✅ Form activation confirmed by Tia (“the activation link has worked”).
+
+**Home**
+- ✅ Creators tile: her “boat club & chewton glenn shoot” photo (robes and champagne on the boat).
+- ✅ Lifestyle tile: the Bondi Icebergs pool photo (“lifestyle bondi beach”).
+
+**About**
+- ✅ Personal collection now uses her original photos for the Cotswolds, London, Manchester and Sydney posts (not screenshot crops).
+
+**Services**
+- ✅ Heading is “how we can work together.” (home still says “two ways…”).
+- ✅ Content creation photo is her “content creation image header” (the Boat Club boat on the harbour). Home keeps the Summer Fridays display.
+
+**Work**
+- ✅ Reels: six in a row — The Boat Club, Bellaggio Pizzeria, Lula’s, Midas, Outlaw, The Boat Club.
+- ✅ Bellaggio: reel moved to the reels row; mosaic is the new chef‑and‑oven header plus the four photos as before.
+- ✅ Rockwater: DJ‑decks photo removed; the last two photos widen to fill the row.
+- ✅ Luca’s: toastie photo added (the last row is now four squares).
+- ✅ Lifestyle: toastie swapped for the Bondi Icebergs photo; Cotswolds shot is the original.
+
+**Still waiting on Tia**
+1. GoDaddy login for DNS (everything else is ready to go live).
+
+---
+
 ## Round 2 (WhatsApp, 20–21 Nov 2026)
 
 From her message and 27 annotated screenshots.

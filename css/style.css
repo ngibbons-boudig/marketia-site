@@ -396,7 +396,7 @@ figcaption{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(-
 @media (max-width:560px){.stats{grid-template-columns:1fr 1fr;gap:1.4rem}.strip{grid-template-columns:1fr 1fr}.strip .img:nth-child(even){margin-top:0}}
 
 /* ---------- reels: self-hosted video ---------- */
-.reels{grid-template-columns:repeat(5,1fr)}
+.reels{grid-template-columns:repeat(6,1fr)}
 .reel{position:relative}
 .reel .img{aspect-ratio:9/16;background:var(--choc)}
 .reel video{width:100%;height:100%;object-fit:cover;display:block}
@@ -441,3 +441,39 @@ figcaption{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(-
 @media (max-width:1024px){.posts{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.phone-wrap{grid-template-columns:1fr}.phone-aside{text-align:center}.phone .screen{height:560px}}
 @media (max-width:560px){.posts{grid-template-columns:1fr 1fr}.posts > :nth-child(even){margin-top:0}}
+
+
+/* ---------- round 3 ---------- */
+/* contact: the intro now sits right above the form, so it's read before filling in */
+.form-col{min-width:0}
+.form-lede{margin:0 0 1.5rem}
+.contact-intro .h-xl{margin-bottom:0}
+
+/* reels: no default figure margins (they were squeezing the row); "sound" sits centred inside its circle */
+.reel{margin:0}
+.reel .sound{width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;font-size:.5rem;letter-spacing:.06em;line-height:1}
+
+/* mosaics with two or four photos after the first two rows stay gap-free */
+.mosaic.tail2 .m-f,.mosaic.tail2 .m-g{grid-column:span 6}
+.mosaic.tail4 .m-f,.mosaic.tail4 .m-g,.mosaic.tail4 .m-h,.mosaic.tail4 .m-i{grid-column:span 3}
+@media (max-width:860px){
+  .mosaic.tail4 .m-f,.mosaic.tail4 .m-g,.mosaic.tail4 .m-h,.mosaic.tail4 .m-i{grid-column:span 6}
+}
+
+/* mobile menu: full-screen, brown, centred serif links (tia's mockup) */
+html.menu-open{overflow:hidden}
+@media (max-width:860px){
+  /* no backdrop-filter on phones: it would trap the fixed menu inside the header */
+  .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(247,244,239,.96)}
+  .site-nav{display:flex;position:fixed;inset:0;z-index:40;flex-direction:column;align-items:center;justify-content:center;gap:0;
+    background:var(--choc);border:0;padding:76px var(--gutter) 96px;
+    opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s linear .4s}
+  .site-nav.open{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .5s var(--ease)}
+  .site-nav a{font-family:var(--serif);font-size:clamp(2rem,9vw,2.7rem);font-weight:500;text-transform:none;letter-spacing:.01em;line-height:1.15;
+    color:var(--ivory);border:0;padding:.3em 0;text-align:center}
+  .site-nav a[aria-current="page"]{font-style:italic}
+  .site-nav .btn{display:none}
+  html.menu-open .site-header{background:var(--choc);box-shadow:none}
+  html.menu-open .wordmark img{filter:brightness(0) invert(1) opacity(.92)}
+  html.menu-open .nav-toggle span{background:var(--ivory)}
+}

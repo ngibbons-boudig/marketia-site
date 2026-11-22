@@ -210,8 +210,8 @@ home = f'''
         <a class="work-link zoom span4 down" href="work.html#bellaggio">{img("r11","bellagio-dining.jpg","two guests with pizza and pasta at Bellaggio Pizzeria")}<figcaption>bellaggio pizzeria · <em>management</em></figcaption></a>
         <a class="work-link zoom span4" href="work.html#lucas">{img("r11","lucas-beach.jpg","a customer biting into a sandwich on the beach","center 20%")}<figcaption>luca’s takeaway café · <em>management</em></figcaption></a>
         <a class="work-link zoom span4 down" href="work.html#rockwater">{img("r11","rw-terrace.jpg","the beachfront dining terrace at Rockwater Village")}<figcaption>rockwater village · <em>content</em></figcaption></a>
-        <a class="work-link zoom span4" href="services.html#creators">{img("r11","cr-robes.jpg","four friends in robes on a boat deck","center 40%")}<figcaption>content creation · <em>the boat club &amp; chewton glen</em></figcaption></a>
-        <a class="work-link zoom span4 down" href="work.html#lifestyle">{img("r11","me-sea.jpg","swimmers in turquoise water at Bondi, seen from above","center 40%")}<figcaption>lifestyle · <em>sydney</em></figcaption></a>
+        <a class="work-link zoom span4" href="services.html#creators">{img("r11","cr-boat-shoot.jpg","friends in robes toasting with champagne on a boat","center 30%")}<figcaption>content creation · <em>the boat club &amp; chewton glen</em></figcaption></a>
+        <a class="work-link zoom span4 down" href="work.html#lifestyle">{img("r11","life-icebergs.jpg","swimmers in the Bondi Icebergs pool","center 50%")}<figcaption>lifestyle · <em>sydney</em></figcaption></a>
       </div>
       <p style="margin-top:3rem"><a class="textlink" href="work.html">view the full portfolio</a></p>
     </div>
@@ -351,7 +351,7 @@ services = f'''
     <div class="wrap">
       <p class="label">services</p>
       <div class="split">
-        <h1 class="h-xl">three ways to <em>work together</em>.</h1>
+        <h1 class="h-xl">how we can <em>work together</em>.</h1>
         <div>
           <p class="lede">Ongoing social media management, with everything taken care of from planning and content creation to editing, captions, scheduling and publishing. Or, book a dedicated content day and receive a collection of edited photos and videos, ready for you to use across your own channels.</p>
           <p class="lede">I also work closely with content creators, capturing their day‑to‑day content, from brand collaborations and gifted partnerships to everyday lifestyle moments. Creating natural, engaging content that feels true to them and works seamlessly across their platforms.</p>
@@ -391,7 +391,7 @@ services = f'''
       </article>
 
       <article class="service-split">
-        {img("r45","svc-oneoff.jpg","a blue display of Summer Fridays magazines at a pop‑up")}
+        {img("r45","svc-content.jpg","a boat crossing the harbour on a content day with The Boat Club")}
         <div id="content" class="service-copy" data-reveal>
           <p class="label num" data-num="02">one‑off or regular</p>
           <h2 class="h-l">content <em>creation</em></h2>
@@ -479,10 +479,11 @@ services = f'''
 
 REELS = [
   ("boat-club-2", "The Boat Club"),
-  ("boat-club-3", "The Boat Club"),
+  ("bellaggio",   "Bellaggio Pizzeria"),
   ("lulas",       "Lula’s"),
   ("midas",       "Midas"),
   ("outlaw",      "Outlaw"),
+  ("boat-club-3", "The Boat Club"),
 ]
 def reel(slug, name):
     return f'''<figure class="reel">
@@ -491,7 +492,7 @@ def reel(slug, name):
           <figcaption><em>{name}</em></figcaption>
         </figure>'''
 
-def case(id_, num, kind, handle, title, copy, stats, mosaic):
+def case(id_, num, kind, handle, title, copy, stats, mosaic, mclass=""):
     stat_html = ""
     if stats:
         stat_html = '<div class="stats small" data-stagger>' + "".join(f'<div class="stat"><b>{b}</b><span>{s}</span><small>{t}</small></div>' for b,s,t in stats) + '</div>'
@@ -508,16 +509,11 @@ def case(id_, num, kind, handle, title, copy, stats, mosaic):
           </div>
         </div>
         {stat_html}
-        <div class="mosaic" data-stagger>
+        <div class="mosaic{(" "+mclass) if mclass else ""}" data-stagger>
           {mosaic}
         </div>
       </article>'''
 
-# bellaggio: the reel sits in the first slot of the mosaic
-BELLAGIO_REEL = '''<figure class="reel reel-slot">
-            <div class="img"><video muted loop playsinline preload="none" poster="assets/video/bellaggio.jpg"><source src="assets/video/bellaggio.mp4" type="video/mp4"></video>
-            <button class="sound" type="button" aria-pressed="false" aria-label="toggle sound for the Bellaggio reel">sound</button></div>
-          </figure>'''
 
 work = f'''
   <section class="page-intro">
@@ -556,9 +552,9 @@ work = f'''
       img("r34 m-c","rw-overhead.jpg","plates of food shot from above") +
       img("r34 m-d","rw-cake.jpg","a couple cutting their wedding cake","center 30%") +
       img("r34 m-e","rw-tequila.jpg","tequila bottles on ice") +
-      img("r11 m-f","rw-table.jpg","a laid table in the restaurant") +
-      img("r11 m-g","rw-event.jpg","guests at a talk on the terrace") +
-      img("r11 m-h","rw-decks.jpg","DJ decks set up with a sea view")
+      img("r32 m-f","rw-table.jpg","a laid table in the restaurant") +
+      img("r32 m-g","rw-event.jpg","guests at a talk on the terrace"),
+      mclass="tail2"
 )}
 {case("lucas","03","social media management","lucastakeawaycafe",
       "luca’s takeaway <em>café</em>",
@@ -571,17 +567,19 @@ work = f'''
       img("r34 m-e","lucas-baristas2.jpg","the team behind the counter") +
       img("r11 m-f","lucas-shop-wide.jpg","customers at the tables outside Luca’s") +
       img("r11 m-g","lucas-drinks.jpg","two iced drinks held up against a green t‑shirt") +
-      img("r11 m-h","lucas-team.jpg","the team at the counter with balloons")
+      img("r11 m-h","lucas-team.jpg","the team at the counter with balloons") +
+      img("r11 m-i","lucas-toastie.jpg","two open toasties with smashed avocado, feta and spring onion"),
+      mclass="tail4"
 )}
 {case("bellaggio","04","social media management","bellaggio_pizzeria",
       "bellaggio <em>pizzeria</em>",
       "Ongoing social media management for a family‑run Italian restaurant. From planning content and capturing the atmosphere of the restaurant to editing reels, creating stories and posts, I manage the account week to week, bringing the food, people and personality behind Bellaggio to life.",
       [("18k+","content views in 90 days","reels, stories and posts"),("+181","net followers in 90 days","audience growth"),("1,083","content interactions","likes, comments and shares"),("62.1%","views from non‑followers","reaching new people")],
-      BELLAGIO_REEL +
-      img("r11 m-f","bellagio-dining.jpg","two guests with pizza and pasta at the table") +
-      img("r11 m-g","bellagio-pasta.jpg","pasta and wine on the table") +
-      img("r11 m-h","bellagio-chef.jpg","the chef plating up in the kitchen") +
-      img("r11 m-i","bellagio-oven.jpg","a pizza going into the wood‑fired oven")
+      img("r34 m-a","bellaggio-chef-oven.jpg","the chef stretching pizza dough beside the wood‑fired oven") +
+      img("r34 m-b","bellagio-dining.jpg","two guests with pizza and pasta at the table") +
+      img("r34 m-c","bellagio-pasta.jpg","pasta and wine on the table") +
+      img("r34 m-d","bellagio-chef.jpg","the chef plating up in the kitchen") +
+      img("r34 m-e","bellagio-oven.jpg","a pizza going into the wood‑fired oven")
 )}
       <article id="lifestyle" class="case">
         <div class="case-head" data-reveal>
@@ -600,7 +598,7 @@ work = f'''
           {img("r34","life-cafe.jpg","a sunlit café table by the window")}
           {img("r34","life-street.jpg","a narrow sunlit street")}
           {img("r34","life-beach.jpg","a busy beach under a blue sky")}
-          {img("r34","life-toast.jpg","avocado toast on a board")}
+          {img("r34","life-icebergs.jpg","swimmers in the Bondi Icebergs pool")}
           {img("r34","life-gallery.jpg","a wall of framed prints in a gallery")}
           {img("r34","post-cotswolds.jpg","a greengrocer’s display in the Cotswolds")}
           {img("r34","life-lounge.jpg","a warm‑lit lounge with bookshelves")}
@@ -619,10 +617,7 @@ contact = f'''
   <section class="page-intro contact-intro">
     <div class="wrap">
       <p class="label">contact</p>
-      <div class="split">
-        <h1 class="h-xl">let’s work <em>together</em>.</h1>
-        <p class="lede">Tell me everything, the big details and the small. I can’t wait to bring your vision to life!</p>
-      </div>
+      <h1 class="h-xl">let’s work <em>together</em>.</h1>
     </div>
   </section>
 
@@ -637,7 +632,9 @@ contact = f'''
         </ul>
       </aside>
 
-      <form class="form" id="enquiry" novalidate data-reveal action="https://formsubmit.co/hello@marketia.uk" method="POST">
+      <div class="form-col" id="enquiry">
+      <p class="lede form-lede" data-reveal>Tell me everything, the big details and the small. I can’t wait to bring your vision to life!</p>
+      <form class="form" id="enquiry-form" novalidate data-reveal action="https://formsubmit.co/hello@marketia.uk" method="POST">
         <input type="hidden" name="_subject" value="new enquiry from marketia.uk">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -704,6 +701,7 @@ contact = f'''
           <p class="form-note" id="form-note" aria-live="polite">Your enquiry comes straight to me. I’ll reply by email.</p>
         </div>
       </form>
+      </div>
 
       <div class="next-wrap" id="next-steps" data-reveal>
         <p class="label">what happens next</p>

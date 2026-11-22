@@ -4,18 +4,19 @@
 - the wordmark cut from Tia's logo sheet (`logo-dark.png`, `logo-mid.png`, `logo-light.png`)
 - Tia's Drive photos (Nov 2026), converted from HEIC/DNG to JPEG at ≤1600px with a Display P3 → sRGB colour conversion (without it the colours go flat; `tools/export.py` does it): `rw-*` (Rockwater Images), `lucas-*` (Luca's Images),
   `cr-*` (Images for Creators), `me-*` (4 About Me Images), `svc-ongoing` / `svc-oneoff` (Ongoing vs One off), `hero-desk` (Front Page)
-- `post-*` — the photo cropped from each of her five personal‑post screenshots; each links to the real post on @tiaevaans
+- `post-*` — the four personal‑collection photos (originals from the "New images" Drive folder); each links to the real post on @tiaevaans
+- "New images" Drive folder (22 Nov 2026): `bellaggio-chef-oven` (Bellaggio header), `cr-boat-shoot` (home creators tile), `svc-content` (services → content creation),
+  `life-icebergs` (home lifestyle tile + lifestyle strip), `lucas-toastie`, and the re‑done `post-cotswolds` / `post-carbone` / `post-nonotes` / `post-bondi`
 - photos still from her portfolio PDF: `bellagio-*`, `life-*` (lifestyle), `tia-steps`, `lucas-beach`
 - `about-standing` is still a small carousel crop; swap for an original with the same filename when she has one
 
-Spare Drive photos not currently placed: `rw-breakfast`, `rw-lounge`, `rw-outside`, `rw-room`, `rw-vinyl`.
+Spare Drive photos not currently placed: `rw-breakfast`, `rw-decks`, `rw-lounge`, `rw-outside`, `rw-room`, `rw-vinyl`.
 
 # video
 
-`video/` holds the five reels from Tia's Drive, compressed to 540p MP4 with poster JPEGs of the same name
-(`boat-club-2`, `boat-club-3`, `lulas`, `midas`, `outlaw`, `bellaggio`). They play muted when scrolled into view on the work page.
+`video/` holds the six reels from Tia's Drive, compressed to 540p MP4 with poster JPEGs of the same name
+(`boat-club-2`, `bellaggio`, `lulas`, `midas`, `outlaw`, `boat-club-3`, in that order on the page). They play muted when scrolled into view on the work page.
 To add a reel: drop `name.mp4` + `name.jpg` here and add a line to `REELS` in the generator (or copy a `<figure class="reel">` block).
-The Bellaggio reel (`bellaggio.mp4`) sits in the first slot of its case study.
 
 # image slots (what each file is used for)
 

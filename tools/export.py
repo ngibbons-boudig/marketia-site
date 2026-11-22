@@ -36,6 +36,18 @@ for i,n in [(1,'lucas-cookies'),(2,'lucas-team'),(3,'lucas-drink'),(4,'lucas-sho
     JOBS.append((one(f'{R}/luca-s-images/{i:02d}-*'),f'{n}.jpg',1600))
 for i,n in [(1,'rw-lounge'),(2,'rw-vinyl'),(3,'rw-outside'),(4,'rw-event'),(5,'rw-spritz'),(6,'rw-breakfast'),(7,'rw-overhead'),(8,'rw-room'),(9,'rw-terrace'),(10,'rw-table'),(11,'rw-cake'),(12,'rw-tequila'),(13,'rw-decks')]:
     JOBS.append((one(f'{R}/rockwater-images/{i:02d}-*'),f'{n}.jpg',1600))
+# round 3 ("New images" Drive folder, downloaded to raw3/<name>.bin)
+for src,name,mw in [
+ ('raw3/bellaggio-header.bin','bellaggio-chef-oven.jpg',1600),
+ ('raw3/boatclub-shoot.bin','cr-boat-shoot.jpg',1600),
+ ('raw3/content-header.bin','svc-content.jpg',1600),
+ ('raw3/cotswolds.bin','post-cotswolds.jpg',1600),
+ ('raw3/bondi-beach.bin','life-icebergs.jpg',1600),
+ ('raw3/london.bin','post-carbone.jpg',1600),
+ ('raw3/manchester.bin','post-nonotes.jpg',1600),
+ ('raw3/sydney.bin','post-bondi.jpg',1600),
+ ('raw3/toastie.bin','lucas-toastie.jpg',1600),
+]: JOBS.append((src,name,mw))
 only=sys.argv[1:] 
 for src,name,mw in JOBS:
     if only and name not in only: continue

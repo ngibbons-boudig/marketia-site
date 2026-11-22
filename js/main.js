@@ -11,10 +11,14 @@
   var toggle = $('.nav-toggle');
   var nav = $('#site-nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
+    var setMenu = function (open) {
+      nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+      document.documentElement.classList.toggle('menu-open', open);
+    };
+    toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   }
 
   // header hairline once scrolled
@@ -25,12 +29,26 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  // arriving with #something: land on that heading/form once layout has settled (images shift things)
+  // arriving with #something (e.g. "work with me" -> contact.html#enquiry): land on it straight away,
+  // then, once fonts/images are in, glide to correct any drift rather than jumping
   if (window.location.hash && window.location.hash.length > 1) {
     var target = document.getElementById(window.location.hash.slice(1));
-    var goTo = function () { if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' }); };
-    setTimeout(goTo, 150);
-    window.addEventListener('load', function () { setTimeout(goTo, 250); });
+    if (target) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var offsetOf = function () {
+        var m = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        return target.getBoundingClientRect().top - m;
+      };
+      var jump = function () { window.scrollTo(0, window.scrollY + offsetOf()); };
+      jump();
+      requestAnimationFrame(jump);
+      var settle = function () {
+        var d = offsetOf();
+        if (Math.abs(d) > 6) window.scrollTo({ top: window.scrollY + d, behavior: 'smooth' });
+      };
+      window.addEventListener('load', function () { setTimeout(settle, 120); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(settle, 50); });
+    }
   }
 
   // scroll reveals
@@ -77,7 +95,7 @@
   });
 
   // enquiry form: sends from the page (formsubmit.co → hello@marketia.uk); offers email if that fails
-  var form = $('#enquiry');
+  var form = $('#enquiry-form');
   if (form) {
     // pre-tick the service when arriving from a service button (?service=...)
     var svc = new URLSearchParams(window.location.search).get('service');
