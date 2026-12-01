@@ -3,7 +3,9 @@
 ## Round 4 (WhatsApp, 30 Nov 2026)
 
 - ✅ Home highlights: the Bellaggio tile now shows the kitchen photo (chef and oven) instead of the dining one.
-- ⏳ **Go live.** Tia has someone asking for her portfolio and wants marketia.uk pointing at the site. The domain is at 123 Reg (she sent the login to Nick). Steps are in README → “DNS at 123 Reg”; after the records are in, restore `CNAME`, wait for the Pages DNS check and tick Enforce HTTPS.
+- ✅ **Live at https://marketia.uk** (1 Dec 2026). DNS at 123 Reg now has the four GitHub Pages A records and `www` → `ngibbons-boudig.github.io`; the parking record is gone; the Google MX/SPF/DKIM records were left untouched. `CNAME` restored, GitHub DNS check passed, Enforce HTTPS on.
+
+Nothing is waiting on Tia.
 
 ## Round 3 (WhatsApp, 21 Nov 2026 · “New images” Drive folder)
 

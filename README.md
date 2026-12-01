@@ -26,9 +26,8 @@ Hosted on **GitHub Pages** from the `main` branch of
 https://github.com/ngibbons-boudig/marketia-site (root folder, `CNAME` = marketia.uk).
 Every push to `main` redeploys within a minute or two.
 
-**Preview (until DNS is done):** https://ngibbons-boudig.github.io/marketia-site/
-The `CNAME` file is removed for now so this preview URL works. Once GoDaddy DNS points at GitHub Pages,
-restore it with `echo marketia.uk > CNAME`, commit and push; the preview URL will then redirect to marketia.uk.
+**Live since 1 Dec 2026 at https://marketia.uk** (HTTPS enforced; `www.` and the old
+https://ngibbons-boudig.github.io/marketia-site/ preview URL both redirect there). The `CNAME` file holds the domain; don't delete it.
 
 ## DNS at 123 Reg (one‑off)
 
