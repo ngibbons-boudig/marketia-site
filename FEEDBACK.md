@@ -1,5 +1,10 @@
 # Tia’s feedback
 
+## Round 4 (WhatsApp, 30 Nov 2026)
+
+- ✅ Home highlights: the Bellaggio tile now shows the kitchen photo (chef and oven) instead of the dining one.
+- ⏳ **Go live.** Tia has someone asking for her portfolio and wants marketia.uk pointing at the site. The domain is at 123 Reg (she sent the login to Nick). Steps are in README → “DNS at 123 Reg”; after the records are in, restore `CNAME`, wait for the Pages DNS check and tick Enforce HTTPS.
+
 ## Round 3 (WhatsApp, 21 Nov 2026 · “New images” Drive folder)
 
 From her message and 18 screenshots (the first seven were round‑2 screenshots sent again; all of those were already done).

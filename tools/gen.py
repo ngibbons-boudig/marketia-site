@@ -207,7 +207,7 @@ home = f'''
       </div>
       <div class="edit-grid" data-stagger>
         <a class="work-link zoom span4" href="work.html#rockwater">{img("r11","rw-cake.jpg","a couple cutting their wedding cake at Rockwater Village","center 30%")}<figcaption>rockwater village · <em>events</em></figcaption></a>
-        <a class="work-link zoom span4 down" href="work.html#bellaggio">{img("r11","bellagio-dining.jpg","two guests with pizza and pasta at Bellaggio Pizzeria")}<figcaption>bellaggio pizzeria · <em>management</em></figcaption></a>
+        <a class="work-link zoom span4 down" href="work.html#bellaggio">{img("r11","bellaggio-chef-oven.jpg","the chef stretching pizza dough beside the wood‑fired oven at Bellaggio Pizzeria","center 60%")}<figcaption>bellaggio pizzeria · <em>management</em></figcaption></a>
         <a class="work-link zoom span4" href="work.html#lucas">{img("r11","lucas-beach.jpg","a customer biting into a sandwich on the beach","center 20%")}<figcaption>luca’s takeaway café · <em>management</em></figcaption></a>
         <a class="work-link zoom span4 down" href="work.html#rockwater">{img("r11","rw-terrace.jpg","the beachfront dining terrace at Rockwater Village")}<figcaption>rockwater village · <em>content</em></figcaption></a>
         <a class="work-link zoom span4" href="services.html#creators">{img("r11","cr-boat-shoot.jpg","friends in robes toasting with champagne on a boat","center 30%")}<figcaption>content creation · <em>the boat club &amp; chewton glen</em></figcaption></a>

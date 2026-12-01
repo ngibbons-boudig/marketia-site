@@ -30,9 +30,10 @@ Every push to `main` redeploys within a minute or two.
 The `CNAME` file is removed for now so this preview URL works. Once GoDaddy DNS points at GitHub Pages,
 restore it with `echo marketia.uk > CNAME`, commit and push; the preview URL will then redirect to marketia.uk.
 
-## DNS at GoDaddy (one‑off)
+## DNS at 123 Reg (one‑off)
 
-The domain's nameservers are GoDaddy's (`ns25/ns26.domaincontrol.com`). In GoDaddy → My Products → marketia.uk → **DNS**:
+Tia's domain is registered with **123 Reg** (a GoDaddy brand, which is why the nameservers are `ns25/ns26.domaincontrol.com`).
+Tia has the login. In 123 Reg → Control Panel → Domain names → marketia.uk → **Manage DNS** (Advanced DNS):
 
 1. Delete the existing parking records: the `A` record for `@` (currently 76.223.67.189 / 13.248.213.45) and any **Forwarding** rule for the domain.
 2. Add four `A` records, name `@`, TTL 600:
